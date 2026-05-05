@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaddala Shiny — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#060608;
+      --surface:#0e0e12;
+      --card:#13131a;
+      --border:#1e1e28;
+      --border2:#2a2a38;
+      --accent:#c9a96e;
+      --accent-dim:#8a6e42;
+      --blue:#7eb8f7;
+      --text:#eeeaf2;
+      --muted:#7a7690;
+      --muted2:#555270;
+      --font-display:'Playfair Display',serif;
+      --font-body:'Inter',sans-serif;
+      --radius:12px;
+      --radius-sm:8px;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1rem 2rem;
+      background:rgba(6,6,8,0.85);
+      backdrop-filter:blur(12px);
+      border-bottom:0.5px solid var(--border);
+    }
+    .nav-logo{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);letter-spacing:.02em}
+    .nav-links{display:flex;gap:1.5rem}
+    .nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;letter-spacing:.04em}
+    .nav-links a:hover{color:var(--text)}
+
+    /* WRAP */
+    .wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;align-items:center;
+      padding:7rem 0 4rem;
+    }
+    .hero-inner{
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:4rem;
+      align-items:center;
+      width:100%;
+    }
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--accent);font-weight:500;margin-bottom:1.5rem;
+    }
+    .hero-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
+    .hero h1{
+      font-family:var(--font-display);
+      font-size:clamp(2.8rem,5vw,4.2rem);
+      font-weight:400;line-height:1.06;
+      color:var(--text);margin-bottom:1.2rem;
+    }
+    .hero h1 em{font-style:italic;color:var(--accent)}
+    .hero-desc{font-size:15px;color:var(--muted);max-width:460px;line-height:1.8;margin-bottom:2rem}
+    .hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
+    .btn-primary{
+      font-size:13px;font-weight:500;padding:10px 22px;
+      background:var(--accent);color:#060608;
+      border:none;border-radius:999px;cursor:pointer;
+      text-decoration:none;transition:opacity .2s;letter-spacing:.02em;
+    }
+    .btn-primary:hover{opacity:.85}
+    .btn-ghost{
+      font-size:13px;font-weight:400;padding:10px 22px;
+      background:transparent;color:var(--muted);
+      border:0.5px solid var(--border2);border-radius:999px;
+      cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;
+    }
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+    .social-link{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:12px;color:var(--muted2);text-decoration:none;
+      transition:color .2s;letter-spacing:.03em;
+    }
+    .social-link:hover{color:var(--accent)}
+    .social-link svg{width:14px;height:14px;flex-shrink:0}
+
+    /* PHOTO */
+    .photo-frame{
+      position:relative;
+      width:100%;
+      aspect-ratio:3/4;
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .photo-frame::before{
+      content:'';position:absolute;inset:0;z-index:1;
+      background:linear-gradient(to top,rgba(6,6,8,.6) 0%,transparent 50%);
+    }
+    .photo-frame img{
+      width:100%;height:100%;
+      object-fit:cover;object-position:top center;
+      display:block;
+    }
+    .photo-badge{
+      position:absolute;bottom:1rem;left:1rem;right:1rem;z-index:2;
+      background:rgba(13,13,18,.85);
+      backdrop-filter:blur(8px);
+      border:0.5px solid var(--border2);
+      border-radius:var(--radius-sm);
+      padding:.75rem 1rem;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .badge-left .badge-name{font-size:13px;font-weight:500;color:var(--text)}
+    .badge-left .badge-sub{font-size:11px;color:var(--muted);margin-top:1px}
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+
+    /* SECTION */
+    section{padding:5rem 0;border-top:0.5px solid var(--border)}
+    .sec-header{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
+    .sec-num{font-size:11px;color:var(--accent);font-weight:500;letter-spacing:.1em}
+    .sec-title{font-family:var(--font-display);font-size:1.7rem;font-weight:400;color:var(--text)}
+
+    /* SKILLS */
+    .skill-grid{display:flex;flex-direction:column;gap:1.2rem}
+    .skill-row{display:grid;grid-template-columns:140px 1fr;gap:1rem;align-items:start}
+    .skill-cat{font-size:12px;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;padding-top:5px}
+    .pills{display:flex;flex-wrap:wrap;gap:6px}
+    .pill{
+      font-size:12px;padding:5px 13px;
+      background:var(--card);border:0.5px solid var(--border2);
+      border-radius:6px;color:var(--text);
+      transition:border-color .2s,color .2s;
+    }
+    .pill:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* PROJECTS */
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .project-card{
+      background:var(--card);border:0.5px solid var(--border);
+      border-radius:var(--radius);padding:1.75rem;
+      transition:border-color .3s,transform .3s;
+      cursor:default;
+    }
+    .project-card:hover{border-color:var(--accent-dim);transform:translateY(-3px)}
+    .project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+    .project-icon{
+      width:40px;height:40px;border-radius:10px;
+      background:rgba(201,169,110,.12);border:0.5px solid rgba(201,169,110,.25);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .project-icon svg{width:18px;height:18px;stroke:var(--accent)}
+    .project-tag{
+      font-size:10px;color:var(--blue);letter-spacing:.06em;
+      background:rgba(126,184,247,.08);border:0.5px solid rgba(126,184,247,.2);
+      padding:3px 9px;border-radius:999px;
+    }
+    .project-name{font-family:var(--font-display);font-size:1.15rem;font-weight:400;color:var(--text);margin-bottom:.5rem}
+    .project-desc{font-size:13px;color:var(--muted);line-height:1.7}
+    .project-stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:1rem}
+    .stack-pill{font-size:11px;color:var(--muted2);background:var(--surface);padding:3px 8px;border-radius:4px}
+
+    /* EDUCATION */
+    .edu-list{display:flex;flex-direction:column;gap:1px}
+    .edu-item{
+      display:flex;justify-content:space-between;align-items:flex-start;
+      padding:1.5rem 0;border-bottom:0.5px solid var(--border);
+      gap:1rem;
+    }
+    .edu-item:last-child{border-bottom:none}
+    .edu-deg{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px}
+    .edu-inst{font-size:13px;color:var(--muted)}
+    .edu-meta{text-align:right;flex-shrink:0}
+    .edu-year{font-size:12px;color:var(--muted2);margin-bottom:4px}
+    .edu-score{font-size:14px;font-weight:500;color:var(--accent)}
+
+    /* CERTS */
+    .cert-list{display:flex;flex-direction:column;gap:.9rem}
+    .cert-item{
+      display:flex;gap:1rem;align-items:flex-start;
+      background:var(--card);border:0.5px solid var(--border);
+      border-radius:var(--radius-sm);padding:1.2rem 1.4rem;
+      transition:border-color .2s;
+    }
+    .cert-item:hover{border-color:var(--border2)}
+    .cert-icon{
+      width:36px;height:36px;border-radius:8px;flex-shrink:0;
+      background:rgba(201,169,110,.1);border:0.5px solid rgba(201,169,110,.2);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .cert-icon svg{width:16px;height:16px;stroke:var(--accent)}
+    .cert-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+    .cert-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+    /* CONTACT STRIP */
+    .contact{
+      padding:4rem 0;border-top:0.5px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+    }
+    .contact-left .contact-heading{font-family:var(--font-display);font-size:1.6rem;font-weight:400;color:var(--text);margin-bottom:.4rem}
+    .contact-left p{font-size:13px;color:var(--muted)}
+    .contact-links{display:flex;flex-wrap:wrap;gap:.75rem}
+    .contact-chip{
+      display:inline-flex;align-items:center;gap:7px;
+      font-size:12px;padding:8px 16px;
+      background:var(--card);border:0.5px solid var(--border2);
+      border-radius:999px;color:var(--muted);text-decoration:none;
+      transition:border-color .2s,color .2s;
+    }
+    .contact-chip:hover{border-color:var(--accent);color:var(--accent)}
+    .contact-chip svg{width:13px;height:13px;flex-shrink:0}
+
+    /* FOOTER */
+    .footer{
+      padding:1.5rem 0;border-top:0.5px solid var(--border);
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+      font-size:11px;color:var(--muted2);
+    }
+
+    /* ANIMATIONS */
+    .fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+      .photo-frame{width:240px;aspect-ratio:3/4;margin:0 auto}
+      .hero{order:2}
+      .photo-frame{order:1}
+      .project-grid{grid-template-columns:1fr}
+      .skill-row{grid-template-columns:1fr;gap:.4rem}
+      nav{padding:.75rem 1.2rem}
+      .nav-links{gap:1rem}
+      .edu-item{flex-direction:column;gap:.3rem}
+      .edu-meta{text-align:left}
+      .contact{flex-direction:column}
+    }
+    @media(max-width:480px){
+      .hero-inner{grid-template-columns:1fr}
+      .nav-links a:not(:first-child):not(:last-child){display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GS.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="hero-inner">
+      <div class="fade-up">
+        <div class="hero-tag">AI & Data Science</div>
+        <h1>Gaddala<br><em>Shiny</em></h1>
+        <p class="hero-desc">Undergraduate engineer passionate about frontend development, UI/UX design, and building intelligent, user-friendly web applications.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="mailto:shinygadda84@gmail.com">Get in touch</a>
+          <a class="btn-ghost" href="https://github.com/Shinygaddala" target="_blank">View GitHub</a>
+        </div>
+        <div class="hero-links">
+          <a class="social-link" href="https://github.com/Shinygaddala" target="_blank">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 00-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.94.42-2.35-.93-2.35-.93-.32-.8-.77-1.02-.77-1.02-.63-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.62 1.07 1.63.76 2.03.58.06-.45.24-.76.44-.93-1.55-.18-3.18-.78-3.18-3.46 0-.76.27-1.39.72-1.88-.07-.18-.31-.89.07-1.85 0 0 .59-.19 1.93.72a6.7 6.7 0 013.52 0c1.34-.91 1.93-.72 1.93-.72.38.96.14 1.67.07 1.85.45.49.72 1.12.72 1.88 0 2.69-1.64 3.28-3.2 3.45.25.22.48.65.48 1.31v1.94c0 .19.13.4.48.34A7 7 0 008 1z"/></svg>
+            GitHub
+          </a>
+          <a class="social-link" href="https://linkedin.com/in/Shinygaddala" target="_blank">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5A1.5 1.5 0 101.5 3 1.5 1.5 0 003 1.5zm-1.25 3.5h2.5v8h-2.5zm4.25 0h2.4v1.1h.03a2.63 2.63 0 012.37-1.3c2.54 0 3 1.67 3 3.84V13h-2.5v-3.87c0-.92-.02-2.1-1.28-2.1-1.29 0-1.49 1-1.49 2.04V13H6z"/></svg>
+            LinkedIn
+          </a>
+          <span class="social-link">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h2.5l1 3-1.5 1.5a9 9 0 004.5 4.5L11 9.5l3 1V13a2 2 0 01-2 2C5.4 15 1 10.6 1 5a2 2 0 012-3z"/></svg>
+            +91 9493504895
+          </span>
+        </div>
+      </div>
+
+      <!-- PHOTO -->
+      <div class="photo-frame fade-up" style="transition-delay:.2s">
+        <img src="./imgcopy.jpeg" alt="Gaddala Shiny">
+        <div class="photo-badge">
+          <div class="badge-left">
+            <div class="badge-name">Gaddala Shiny</div>
+            <div class="badge-sub">B.Tech · AI & Data Science</div>
+          </div>
+          <div class="badge-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-header fade-up">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Skills</h2>
+    </div>
+    <div class="skill-grid fade-up">
+      <div class="skill-row">
+        <span class="skill-cat">Languages</span>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Java</span></div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Frontend</span>
+        <div class="pills">
+          <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">React.js</span><span class="pill">Framer Motion</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Database</span>
+        <div class="pills"><span class="pill">MySQL</span></div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-cat">Data & Analysis</span>
+        <div class="pills">
+          <span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Matplotlib</span><span class="pill">Excel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-header fade-up">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Projects & Experience</h2>
+    </div>
+    <div class="project-grid">
+      <div class="project-card fade-up">
+        <div class="project-top">
+          <div class="project-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+          </div>
+          <span class="project-tag">Project</span>
+        </div>
+        <div class="project-name">OceaNora</div>
+        <p class="project-desc">Responsive oceanographic data website using AI insights. Covers fisheries data, ocean metrics, and marine analytics in an intuitive UI.</p>
+        <div class="project-stack">
+          <span class="stack-pill">React</span><span class="stack-pill">CSS</span><span class="stack-pill">JavaScript</span>
+        </div>
+      </div>
+      <div class="project-card fade-up" style="transition-delay:.1s">
+        <div class="project-top">
+          <div class="project-icon">
+            <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.1a2.25 2.25 0 01-2.25 2.25H5.25a2.25 2.25 0 01-2.25-2.25V6a2.25 2.25 0 012.25-2.25h4.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 3h5.25v5.25M10.5 13.5l9.75-9.75"/></svg>
+          </div>
+          <span class="project-tag">Internship</span>
+        </div>
+        <div class="project-name">T-HOME</div>
+        <p class="project-desc">Built and deployed a full website from scratch in 3 days — handling design, development, and deployment with full responsiveness and usability.</p>
+        <div class="project-stack">
+          <span class="stack-pill">HTML</span><span class="stack-pill">CSS</span><span class="stack-pill">JS</span><span class="stack-pill">Current</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-header fade-up">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Education</h2>
+    </div>
+    <div class="edu-list fade-up">
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">B.Tech — Artificial Intelligence & Data Science</div>
+          <div class="edu-inst">Seshadri Rao Gudlavalleru Engineering College, Andhra Pradesh</div>
+        </div>
+        <div class="edu-meta">
+          <div class="edu-year">2023 – 2027</div>
+          <div class="edu-score">CGPA 8.24</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">Intermediate (MPC)</div>
+          <div class="edu-inst">Narayana Junior College, Vijayawada</div>
+        </div>
+        <div class="edu-meta">
+          <div class="edu-year">2021 – 2023</div>
+          <div class="edu-score">89.6%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <div class="sec-header fade-up">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Certifications</h2>
+    </div>
+    <div class="cert-list">
+      <div class="cert-item fade-up">
+        <div class="cert-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Deep Learning Foundations for AI & Gen AI</div>
+          <div class="cert-desc">Practical understanding of neural networks, CNNs, and AI workflows — Udemy</div>
+        </div>
+      </div>
+      <div class="cert-item fade-up" style="transition-delay:.1s">
+        <div class="cert-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Machine Learning — SmartBridge</div>
+          <div class="cert-desc">Analyzed patient medical data for early detection of liver diseases and improving diagnostic decision-making</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact" id="contact">
+    <div class="contact-left fade-up">
+      <div class="contact-heading">Let's connect</div>
+      <p>Open to opportunities, collaborations, and conversations.</p>
+    </div>
+    <div class="contact-links fade-up">
+      <a class="contact-chip" href="mailto:shinygadda84@gmail.com">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+        shinygadda84@gmail.com
+      </a>
+      <a class="contact-chip" href="https://github.com/Shinygaddala" target="_blank">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 00-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.94.42-2.35-.93-2.35-.93-.32-.8-.77-1.02-.77-1.02-.63-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.62 1.07 1.63.76 2.03.58.06-.45.24-.76.44-.93-1.55-.18-3.18-.78-3.18-3.46 0-.76.27-1.39.72-1.88-.07-.18-.31-.89.07-1.85 0 0 .59-.19 1.93.72a6.7 6.7 0 013.52 0c1.34-.91 1.93-.72 1.93-.72.38.96.14 1.67.07 1.85.45.49.72 1.12.72 1.88 0 2.69-1.64 3.28-3.2 3.45.25.22.48.65.48 1.31v1.94c0 .19.13.4.48.34A7 7 0 008 1z"/></svg>
+        GitHub
+      </a>
+      <a class="contact-chip" href="https://linkedin.com/in/Shinygaddala" target="_blank">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5A1.5 1.5 0 101.5 3 1.5 1.5 0 003 1.5zm-1.25 3.5h2.5v8h-2.5zm4.25 0h2.4v1.1h.03a2.63 2.63 0 012.37-1.3c2.54 0 3 1.67 3 3.84V13h-2.5v-3.87c0-.92-.02-2.1-1.28-2.1-1.29 0-1.49 1-1.49 2.04V13H6z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>© 2026 Gaddala Shiny</span>
+    <span>Andhra Pradesh, India</span>
+  </div>
+
+</div>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+  },{threshold:0.12});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
